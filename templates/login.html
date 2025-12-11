@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div id="login">
+    <form class="form-login" action="/login" method="post">   
+        <h2>Faça seu login no Blog</h2>
+
+    {% with msg = get_flashed_messages()|first %}
+        {% if msg %}
+            <p class="mensagem">{{ msg }} </p>
+        {% endif %}
+    {% endwith %}
+
+        <input type="text" id="email" name="user" placeholder="Usuário" required>
+        <input type="password" id="senha" name="senha" placeholder="Senha" required>
+
+        <p>Não tem cadastro? Faça o seu cadastro</p>
+            <a href="/cadastro">Faça o seu cadastro</a>
+
+        <input type="submit" value="Entrar">
+
+    </form>
+</div>
+
+{% endblock %}

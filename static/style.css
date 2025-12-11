@@ -1,0 +1,1464 @@
+/* ==========================================================
+ * ========== VARIÁVEIS & KEYFRAMES DE ANIMAÇÃO ==========
+ * ========================================================== */
+:root {
+    --color-primary: #00bcd4; /* Azul Ciano Principal */
+    --color-secondary: #0097a7; /* Azul Ciano Mais Escuro */
+    --color-tertiary: #00e0ff; /* Azul Ciano Brilhante/Ativo */
+    --color-text-light: #eee;
+    --color-text-dark: #121212; /* Cor preta/dark */
+    --color-danger: #f44336;
+    --color-success: #3f9dd4; /* NOVO AZUL PARA SUCESSO (Substitui o verde) */
+    --color-warning: #ffc107; 
+    --bg-dark: #121212;
+    --bg-card: #1a1a1a; 
+    --bg-input: #1c1c1c; 
+    --shadow-light: 0 4px 14px rgba(0, 0, 0, 0.4); 
+    --blur-intensity: 6px; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    /* Fundo degradê escuro */
+    background: linear-gradient(135deg, #000 0%, #111 50%, #1a1a1a 100%);
+    color: var(--color-text-light);
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--color-tertiary);
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary);
+    text-shadow: 0 0 5px var(--color-primary);
+}
+
+/* ------------------------------------------------------------------------------------------------------ */
+/* NOVAS ANIMAÇÕES KEYFRAMES */
+/* ------------------------------------------------------------------------------------------------------ */
+
+/* Animação para entrada de elementos (como posts) */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação para o brilho sutil ao focar em inputs */
+@keyframes pulseFocus {
+    0% { box-shadow: 0 0 0 0 rgba(0, 188, 212, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 188, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 188, 212, 0); }
+}
+
+/* Animação para o gradiente de fundo do header */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Animação de Alerta - Flash Messages */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Movimento sutil para Glassmorphism */
+@keyframes subtleSway {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.99); }
+}
+
+/* Efeito de Brilho Deslizante (Shine) para cards */
+@keyframes shine {
+    0% { transform: skewX(-25deg) translateX(-150%); }
+    100% { transform: skewX(-25deg) translateX(150%); }
+}
+
+/* Efeito de Pulso Sutil na Sombra (para containers) */
+@keyframes subtlePulseShadow {
+    0% { box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 224, 255, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); }
+}
+
+/* NOVO: Animação de brilho de borda contínuo para containers */
+@keyframes continuousBorderGlow {
+    0% { border-color: rgba(0, 188, 212, 0.4); box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); }
+    50% { border-color: var(--color-tertiary); box-shadow: 0 0 20px rgba(0, 224, 255, 0.8); }
+    100% { border-color: rgba(0, 188, 212, 0.4); box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); }
+}
+
+/* NOVO: Efeito de tremor sutil para texto */
+@keyframes digitalFlicker {
+    0% { transform: translate(1px, 1px); text-shadow: 0 0 8px rgba(0, 224, 255, 0.4); }
+    30% { transform: translate(-0.5px, 0.5px); text-shadow: 0 0 10px rgba(0, 224, 255, 0.8); }
+    60% { transform: translate(0, -1px); text-shadow: 0 0 5px rgba(0, 224, 255, 0.2); }
+    100% { transform: translate(1px, 1px); text-shadow: 0 0 8px rgba(0, 224, 255, 0.4); }
+}
+
+/* --- Keyframe para o gradiente de fundo da footer --- */
+@keyframes gradientShiftReverse {
+    0% { background-position: 100% 50%; }
+    50% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* NOVO: Keyframe para o flash Preto/Branco no título */
+@keyframes bwFlash {
+    0% { 
+        color: var(--color-text-dark); /* Preto/Dark */
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+    }
+    50% { 
+        color: white; /* Branco Brilhante */
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.9); /* Brilho forte */
+    }
+    100% { 
+        color: var(--color-text-dark); 
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+    }
+}
+
+/* ==========================================================
+ * ========== HEADER & FOOTER (Com TÍTULO PRETO e Animação) ==========
+ * ========================================================== */
+header {
+    height: 15vh;
+    /* Gradiente sem verde, usando azul escuro */
+    background: linear-gradient(270deg, var(--color-primary), var(--color-secondary), #003344); 
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite; 
+
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 40px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* TÍTULO DO BLOG PRETO/DARK - NOVO COM ANIMAÇÃO */
+header .logo h1 {
+    color: var(--color-text-dark); 
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+    /* Aplica a nova animação de troca de cor (4s de ciclo) */
+    animation: bwFlash 4s infinite alternate ease-in-out; 
+    transition: all 0.3s ease; /* Mantém a transição para o hover */
+}
+
+header .logo h1:hover {
+    /* NOVO: Para a animação, e aplica um brilho ciano forte */
+    animation-play-state: paused; 
+    color: var(--color-tertiary); /* Cor ciano claro no hover */
+    text-shadow: 0 0 15px var(--color-tertiary), 0 0 8px white; 
+}
+
+header .logo img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+}
+
+/* Navegação e Links */
+header nav {
+    position: static; 
+    padding-right: 0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+header nav ul li a {
+    color: white;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* Sublinhado animado nos links de navegação */
+header nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--color-tertiary);
+    transition: width 0.3s ease-out;
+}
+
+header nav ul li a:hover::after {
+    width: 100%;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* IMAGEM DE PERFIL NO HEADER */
+.profile-link img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 2px solid var(--color-primary); 
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.5); 
+    transition: all 0.3s ease;
+}
+
+/* Animação de Perfil no Hover */
+.profile-link img:hover {
+    transform: rotate(5deg) scale(1.1); 
+    box-shadow: 0 0 15px var(--color-tertiary), 0 0 5px white; 
+}
+
+footer {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 8vh;
+    /* NOVO: Gradiente Animado e Maior */
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-primary), #003344, var(--color-secondary));
+    background-size: 400% 400%; /* Aumenta o tamanho para o movimento */
+    animation: gradientShiftReverse 15s ease infinite; /* Aplica a nova animação */
+    
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.3);
+    flex: 0 0 8vh;
+    letter-spacing: 0.5px;
+    z-index: 100; /* Garante que fique sobreposto a outros elementos, se necessário */
+}
+
+/* ==========================================================
+ * ========== ALERTA / FLASH MESSAGES ==========
+ * ========================================================== */
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 90%;
+    max-width: 350px;
+}
+
+.mensagem {
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid;
+    animation: fadeIn 0.5s ease;
+}
+
+/* MENSAGEM SUCESSO AGORA É AZUL */
+.mensagem.sucesso {
+    background: rgba(63, 157, 212, 0.1); 
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.mensagem.erro {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.mensagem.info {
+    background: rgba(0, 224, 255, 0.1);
+    border-color: var(--color-tertiary);
+    color: var(--color-tertiary);
+}
+
+
+/* ==========================================================
+ * ========== MAIN STRUCTURE (.inicio) ==========
+ * ========================================================== */
+.inicio {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    flex-grow: 1; 
+    min-height: calc(100vh - 15vh - 8vh); 
+    gap: 15px;
+    padding: 20px;
+}
+
+.col-esquerda,
+.col-direita {
+    width: 20%;
+    min-height: 100%; 
+    background: rgba(34, 34, 34, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(var(--blur-intensity));
+    color: #ccc;
+    box-shadow: var(--shadow-light);
+    overflow-y: auto; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+
+    /* ANIMAÇÃO DE MOVIMENTO SUTIL */
+    animation: subtleSway 8s ease-in-out infinite, 
+               continuousBorderGlow 3s infinite alternate ease-in-out; /* NOVO: Brilho de Borda Contínuo */
+}
+
+.col-centro {
+    width: 60%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0; 
+    overflow: hidden;
+}
+
+/* ==========================================================
+ * ========== TABELAS (Dashboard) ==========
+ * ========================================================== */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+.tabela-container table {
+    width: 100%;
+    min-width: 700px; 
+    border-collapse: collapse;
+    background: rgba(34, 34, 34, 0.9);
+    color: var(--color-text-light);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabela-container th {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabela-container td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    vertical-align: middle;
+}
+
+.tabela-container tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-container tr:hover td {
+    background: rgba(0, 188, 212, 0.1);
+    transform: none; 
+}
+
+.tabela-container .acoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap; 
+}
+
+.tabela-container .btn-acao {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    /* Altera a transição */
+    transition: all 0.2s ease; 
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* NOVO: Adiciona a capacidade de pulsar no hover */
+    position: relative;
+    overflow: hidden;
+}
+
+.tabela-container .btn-excluir {
+    background: rgba(244, 67, 54, 0.1);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+.tabela-container .btn-excluir:hover {
+    background: rgba(244, 67, 54, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 8px rgba(244, 67, 54, 0.4);
+}
+
+.tabela-container .btn-resetar {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--color-warning);
+    border: 1px solid var(--color-warning);
+}
+
+.tabela-container .btn-resetar:hover {
+    background: rgba(255, 193, 7, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+}
+
+.tabela-container .btn-banir {
+    background: rgba(156, 39, 176, 0.1);
+    color: #9c27b0;
+    border: 1px solid #9c27b0;
+}
+
+.tabela-container .btn-banir:hover {
+    background: rgba(156, 39, 176, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 8px rgba(156, 39, 176, 0.4);
+}
+
+/* NOVO: Animação sutil de pulso para botões de ação na tabela */
+.tabela-container .btn-acao:hover {
+    transform: scale(1.05); /* Pequeno aumento de tamanho */
+}
+
+/* Status: Ativo/Inativo */
+.status-ativo {
+    color: var(--color-tertiary); 
+    font-weight: bold;
+}
+
+.status-inativo {
+    color: var(--color-danger);
+    font-weight: bold;
+}
+
+/* IMAGEM DE PERFIL NA TABELA (CÍRCULO - BOLINHA) */
+.user-photo-sm {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; 
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 8px;
+    border: 1px solid var(--color-primary);
+}
+
+/* ==========================================================
+ * ========== FORMULÁRIOS & CAMPOS PADRÃO ==========
+ * ========================================================== */
+.form-post {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(4px);
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid rgba(0, 224, 255, 0.2);
+    
+    /* Animação sutil de pulso na sombra do container */
+    animation: subtlePulseShadow 4s infinite ease-in-out;
+}
+
+/* Inputs gerais (padronizado) */
+.form-post input,
+.form-post textarea,
+#login .form-login input,
+.formcadastro input[type="text"],
+.formcadastro input[type="password"],
+.novasenha input[type="password"],
+.perfil input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    font-size: 16px;
+    background: var(--bg-input); 
+    color: var(--color-text-light);
+    transition: all 0.3s;
+    resize: vertical;
+    min-height: 50px;
+    outline: none;
+}
+
+.form-post input:focus,
+.form-post textarea:focus,
+#login .form-login input:focus,
+.formcadastro input:focus,
+.novasenha input:focus,
+.perfil input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 1); 
+    background: #161616;
+    /* ANIMAÇÃO DE PULSE NO FOCO */
+    animation: pulseFocus 1.5s infinite; 
+}
+
+/* Validação de campos */
+.formcadastro input:invalid,
+.novasenha input:invalid,
+.perfil input:invalid {
+    border-color: rgba(244, 67, 54, 0.6) !important;
+}
+
+/* Links e parágrafos em formulários */
+#login .form-login p, .formcadastro p {
+    color: #ccc;
+    font-size: 14px;
+    margin: 10px 0 0 0;
+    text-align: center;
+    width: 100%;
+}
+
+#login .form-login a, .formcadastro a {
+    color: #00e0ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    margin-left: 5px;
+}
+
+#login .form-login a:hover, .formcadastro a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px #00e0ff;
+}
+
+/* ==========================================================
+ * ========== BOTÕES GERAIS (Arredondados) ==========
+ * ========================================================== */
+
+/* Estilo Base para Todos os Botões */
+button, 
+header nav button, 
+#login .form-login button,
+.form-post button,
+.post-button a,
+.novasenha button,
+.perfil .botoes a,
+.perfil button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px; 
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #fff;
+    text-align: center; 
+}
+
+/* PRIMÁRIO (Default) - Botão POSTAR/SALVAR */
+.btn-primary,
+button:not([class^="btn-"]):not(.btn-acao), 
+header nav button,
+#login .form-login button,
+.form-post button,
+.post-button a:first-child,
+.novasenha button[type="submit"],
+.perfil button[type="submit"] {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    box-shadow: 0 4px 18px rgba(0, 188, 212, 0.7); 
+    color: white;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    /* Adiciona Transição para a Sombra para o Efeito Glow Suave */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    
+    /* NOVO: Propriedades para o efeito Ripple */
+    position: relative; 
+    overflow: hidden; 
+    z-index: 1;
+}
+
+/* NOVO: Elemento ::after para o efeito de onda/ripple */
+.btn-primary::after,
+button:not([class^="btn-"]):not(.btn-acao)::after, 
+header nav button::after,
+#login .form-login button::after,
+.form-post button::after,
+.post-button a:first-child::after,
+.novasenha button[type="submit"]::after,
+.perfil button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.2); /* Onda branca/ciano sutil */
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: -1;
+    border-radius: 12px;
+    transform: scale(0.1);
+}
+
+.btn-primary:hover,
+button:not([class^="btn-"]):not(.btn-acao):hover,
+header nav button:hover,
+#login .form-login button:hover,
+.form-post button:hover,
+.post-button a:first-child:hover,
+.novasenha button[type="submit"]:hover,
+.perfil button[type="submit"]:hover {
+    transform: translateY(-4px); /* Pula mais */
+    /* NOVO GLOW: Brilho intenso no hover, simulando uma 'sobrecarga' */
+    box-shadow: 0 0 25px var(--color-tertiary), 0 8px 20px rgba(0, 188, 212, 0.9); 
+    background: linear-gradient(90deg, var(--color-tertiary), var(--color-primary));
+}
+
+/* NOVO: Aplica a expansão da onda no hover */
+.btn-primary:hover::after,
+button:not([class^="btn-"]):not(.btn-acao):hover::after,
+header nav button:hover::after,
+#login .form-login button:hover::after,
+.form-post button:hover::after,
+.post-button a:first-child:hover::after,
+.novasenha button[type="submit"]:hover::after,
+.perfil button[type="submit"]:hover::after {
+    opacity: 1;
+    transform: scale(1.5); /* Expande a onda */
+}
+
+/* NOVO: Remove a onda depois do hover, voltando ao normal */
+.btn-primary:not(:hover)::after,
+button:not([class^="btn-"]):not(.btn-acao):not(:hover)::after, 
+header nav button:not(:hover)::after,
+#login .form-login button:not(:hover)::after,
+.form-post button:not(:hover)::after,
+.post-button a:first-child:not(:hover)::after,
+.novasenha button[type="submit"]:not(:hover)::after,
+.perfil button[type="submit"]:not(:hover)::after {
+    opacity: 0;
+    transform: scale(0.1);
+}
+
+
+/* SECUNDÁRIO */
+.btn-secondary,
+.novasenha button[type="button"],
+.perfil .botoes a.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-tertiary);
+    border: 1px solid var(--color-tertiary);
+    box-shadow: none;
+}
+
+.btn-secondary:hover,
+.novasenha button[type="button"]:hover,
+.perfil .botoes a.btn-secondary:hover {
+    background: rgba(0, 224, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 224, 255, 0.3);
+}
+
+/* DANGER */
+.btn-danger,
+.post-button a:last-child {
+    background: rgba(244, 67, 54, 0.1);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+    box-shadow: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* NOVO */
+    overflow: hidden; /* Para o efeito de ícone: NOVO */
+    position: relative; /* Para o efeito de ícone: NOVO */
+}
+
+.btn-danger:hover,
+.post-button a:last-child:hover {
+    background: rgba(244, 67, 54, 0.2);
+    transform: translateY(-2px);
+    /* NOVO GLOW DANGER: Brilho vermelho mais forte */
+    box-shadow: 0 0 15px var(--color-danger), 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+/* ------------------- Animação de Ícone (Para o Botão Sair/Excluir) ------------------- */
+
+/* Se o seu botão tiver um elemento span/i dentro dele (ex: <span>❌</span> Excluir) */
+.btn-danger span, .btn-danger i {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.btn-danger:hover span, .btn-danger:hover i {
+    /* Faz o ícone se mover levemente para a esquerda */
+    transform: translateX(-3px); 
+}
+
+/* Botões de Formulário Login/Cadastro (100% largura) */
+#login .form-login button,
+.formcadastro button,
+.novasenha button {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* BOTÕES DE POST (Ajuste fino para alinhamento) */
+.post-button {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px; 
+    padding: 0;
+    justify-content: flex-end;
+}
+
+.post-button a {
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 8px; 
+    min-width: 80px;
+}
+
+/* ==========================================================
+ * ========== AJUSTE FINAL - PERFIL NO FORM DE POSTAGEM ==========
+ * ========================================================== */
+
+/* Contêiner que alinha a foto e o texto */
+.form-post .user-post-info {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    margin-bottom: 5px; 
+    width: 100%;
+}
+
+/* Estilo da Imagem de Perfil no formulário */
+.form-post .foto_user {
+    width: 65px; 
+    height: 65px;
+    border-radius: 50%; 
+    object-fit: cover;
+    flex-shrink: 0; 
+    border: 4px solid var(--color-primary); 
+    box-shadow: 0 0 15px var(--color-tertiary), 0 0 5px rgba(255, 255, 255, 0.5); 
+    transition: all 0.3s ease;
+}
+
+.form-post .foto_user:hover {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 0 20px var(--color-tertiary), 0 0 8px var(--color-primary);
+}
+
+/* Estilo do Parágrafo de Saudação */
+.form-post .user-post-info p {
+    font-size: 17px;
+    font-weight: 600; 
+    color: var(--color-tertiary); 
+    line-height: 1.4;
+    margin: 0; 
+    text-shadow: 0 0 5px rgba(0, 224, 255, 0.3);
+}
+
+/* ==========================================================
+ * ========== FEED POSTS (Coluna Central - Com Animação) ==========
+ * ========================================================== */
+.feed {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(0, 224, 255, 0.2);
+}
+
+.feed::-webkit-scrollbar {
+    display: none;
+}
+
+/* Card do post */
+.feed .post {
+    background: var(--bg-card); 
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 5px solid var(--color-tertiary); 
+    
+    /* ANIMAÇÃO DE ENTRADA */
+    animation: fadeInSlideUp 0.6s ease-out; 
+}
+
+.feed .post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* HEADER DO POST (Alinhamento e Estrutura) */
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+    padding-bottom: 10px;
+}
+
+/* Parte Esquerda do Header (Foto + Nome) */
+.post-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* IMAGEM DE PERFIL NO FEED (Com Animação no Hover) */
+.post-foto-user {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%; 
+    border: 2px solid var(--color-tertiary); 
+    box-shadow: 0 0 12px rgba(0, 224, 255, 0.6); 
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.post-foto-user:hover {
+    transform: scale(1.05) rotate(5deg); 
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.9);
+}
+
+/* NOME DO USUÁRIO NO POST (Destaque) */
+.post-header-left .disse {
+    color: var(--color-tertiary); 
+    font-size: 1.15em;
+    font-weight: 700; 
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(0, 224, 255, 0.4); 
+}
+
+/* DATA DO POST (Suavizada) */
+.post-header .data {
+    color: #999; 
+    font-size: 0.9em;
+    font-weight: 400;
+    align-self: flex-start; 
+}
+
+/* TÍTULO DO POST (Ênfase) */
+.post-content h2 {
+    color: var(--color-primary); 
+    font-size: 1.6em; 
+    font-weight: 700;
+    margin-top: 5px; 
+    margin-bottom: 10px;
+    transition: all 0.2s ease; /* Adicionar transição para o hover */
+}
+
+/* NOVO: Aplica o tremor no hover */
+.post-content h2:hover {
+    color: var(--color-tertiary);
+    text-shadow: 0 0 12px var(--color-tertiary); 
+    animation: digitalFlicker 0.4s infinite alternate; /* Aplica o keyframe */
+}
+
+/* Conteúdo do Post */
+.post-content p {
+    color: #ccc;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+/* ==========================================================
+ * ========== DASHBOARD PRINCIPAL - Refinado (Com Animação Shine) ==========
+ * ========================================================== */
+
+/* Dashboard Dados (Topo) */
+#dashboard {
+    width: 100%;
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background: transparent;
+}
+
+#dashboard #dados {
+    width: 100%;
+    min-height: 15vh; 
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(var(--blur-intensity));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: var(--color-tertiary);
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 224, 255, 0.2);
+}
+
+#dashboard #dados .card-dado {
+    background: rgba(0, 224, 255, 0.08);
+    padding: 25px 35px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 224, 255, 0.3);
+    box-shadow: 0 0 18px rgba(0, 224, 255, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+    
+    /* Necessário para a animação Shine */
+    position: relative; 
+    overflow: hidden; 
+    
+    animation: fadeInSlideUp 0.5s ease-out; 
+}
+
+/* Efeito de Brilho Deslizante (Shine) */
+#dashboard #dados .card-dado::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15); 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform: skewX(-25deg) translateX(-150%);
+}
+
+#dashboard #dados .card-dado:hover {
+    transform: scale(1.05); /* Escala no hover */
+    box-shadow: 0 10px 30px rgba(0, 224, 255, 0.4);
+}
+
+#dashboard #dados .card-dado:hover::after {
+    opacity: 1;
+    animation: shine 1s ease-in-out; /* Aplica a animação Shine */
+}
+
+/* Dashboard Info (Colunas) - Glassmorphism e Glow */
+#dashboard #info {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    gap: 20px;
+}
+
+#dashboard #info .col-info {
+    width: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(var(--blur-intensity));
+    border: 1px solid rgba(0, 224, 255, 0.2);
+    padding: 25px;
+    overflow-y: auto;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+#dashboard #info .col-info h3 {
+    color: var(--color-tertiary);
+    font-size: 24px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 224, 255, 0.4);
+    padding-bottom: 10px;
+}
+
+#dashboard #info .col-info p {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+}
+
+#dashboard #info .col-info p:hover {
+    background: rgba(0, 224, 255, 0.1);
+    color: #fff;
+    transform: translateX(8px);
+    border-left: 3px solid var(--color-tertiary);
+}
+
+/* Item Ativo/Selecionado no Dashboard */
+#dashboard #info .col-info p.active {
+    background: var(--color-tertiary);
+    color: var(--color-text-dark);
+    font-weight: bold;
+    transform: none;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.6);
+    border-left: 3px solid var(--color-primary);
+}
+
+/* Estilo da Barra de Rolagem no Dashboard (Webkit) */
+#dashboard #info .col-info::-webkit-scrollbar {
+    width: 8px;
+}
+
+#dashboard #info .col-info::-webkit-scrollbar-thumb {
+    background: rgba(0, 224, 255, 0.5);
+    border-radius: 10px;
+}
+
+/* ==========================================================
+ * ========== LOGIN & CADASTRO (Global Forms) ==========
+ * ========================================================== */
+#login, #cadastro {
+    width: 100%;
+    min-height: calc(100vh - 15vh - 8vh); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    padding: 20px;
+}
+
+#login .form-login, .formcadastro {
+    width: 400px;
+    background: rgba(0, 224, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 224, 255, 0.4);
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#login .form-login:hover, .formcadastro:hover {
+    box-shadow: 0 0 30px rgba(0, 224, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+#login .form-login h2, .formcadastro h2 {
+    color: #00e0ff;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* ==========================================================
+ * ========== PÁGINAS DE ERRO (404/500) ==========
+ * ========================================================== */
+.erro404, .erro500 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 15vh - 8vh); 
+    background: transparent; 
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem;
+}
+
+/* 404 */
+.erro404 img {
+    width: 220px;
+    height: auto;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 188, 212, 0.4);
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+.erro404 h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-primary); 
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(0, 188, 212, 0.4);
+}
+
+.erro404 p {
+    color: #aaa;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* 500 */
+.erro500 h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--color-danger); 
+    margin-bottom: 0.8rem;
+    text-shadow: 0 0 15px rgba(255, 82, 82, 0.4);
+    animation: pulsar 2.5s infinite ease-in-out;
+}
+
+/* ANIMAÇÕES */
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes pulsar {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 82, 82, 0.4); }
+    50% { text-shadow: 0 0 20px rgba(255, 82, 82, 0.7); }
+}
+
+/* ==========================================================
+ * ========== PÁGINA NOVA SENHA ==========
+ * ========================================================== */
+.novasenha {
+    width: 100%;
+    min-height: calc(100vh - 15vh - 8vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    padding: 20px;
+}
+
+.novasenha h2 {
+    color: var(--color-tertiary);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 224, 255, 0.3);
+}
+
+.novasenha p {
+    color: #ccc;
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+.novasenha form {
+    width: 400px;
+    background: rgba(0, 224, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 224, 255, 0.4);
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.novasenha form:hover {
+    box-shadow: 0 0 30px rgba(0, 224, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.novasenha label {
+    color: var(--color-tertiary);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: -10px;
+}
+
+/* ==========================================================
+ * ========== PÁGINA DE PERFIL ==========
+ * ========================================================== */
+.perfil {
+    width: 100%;
+    min-height: calc(100vh - 15vh - 8vh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background: transparent;
+}
+
+/* IMAGEM DE PERFIL GRANDE */
+.perfil img {
+    width: 150px; 
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--color-primary); 
+    box-shadow: 0 0 25px rgba(0, 188, 212, 0.8), 0 0 10px rgba(255, 255, 255, 0.2); 
+    object-fit: cover;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.perfil img:hover {
+    transform: scale(1.05) rotate(-3deg); 
+    box-shadow: 0 0 40px rgba(0, 188, 212, 1); 
+}
+
+.perfil h2 {
+    color: var(--color-tertiary);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+}
+
+.perfil hr {
+    width: 80%;
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    margin: 25px 0;
+    opacity: 0.6;
+}
+
+.perfil h3 {
+    color: var(--color-tertiary);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.perfil form {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 224, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    transition: all 0.3s ease;
+}
+
+.perfil form:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    border-color: rgba(0, 224, 255, 0.5);
+}
+
+.perfil label {
+    color: var(--color-tertiary);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: -15px;
+    display: block;
+}
+
+/* Input file */
+.perfil input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border: 2px dashed rgba(0, 224, 255, 0.4);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--color-text-light);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.perfil input[type="file"]:hover {
+    border-color: var(--color-tertiary);
+    background: rgba(0, 224, 255, 0.1);
+}
+
+.perfil input[type="file"]::file-selector-button {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px; 
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.perfil input[type="file"]::file-selector-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4);
+}
+
+/* Botões do perfil */
+.perfil form .botoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end; 
+}
+
+
+/* ==========================================================
+ * ========== RESPONSIVIDADE GERAL ==========
+ * ========================================================== */
+@media (max-width: 1024px) {
+    .inicio {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 15vh - 8vh);
+    }
+    
+    .col-esquerda,
+    .col-direita,
+    .col-centro {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Dashboard */
+    #dashboard #info {
+        flex-direction: column;
+    }
+
+    #dashboard #info .col-info {
+        width: 100%;
+        min-height: 40vh; 
+        height: auto;
+    }
+
+    #dashboard #dados {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px;
+        justify-content: space-between;
+    }
+    
+    #dashboard #dados .card-dado {
+        margin: 10px 0;
+        flex-basis: 48%; 
+    }
+    
+    /* Tabela responsiva (Ajuste para ocultar colunas ou empilhar) */
+    .tabela-container table {
+        min-width: 700px;
+    }
+
+    /* Formulários */
+    #login .form-login, .formcadastro, .novasenha form, .perfil form {
+        width: 100%;
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+
+    header nav {
+        margin-top: 15px;
+    }
+    
+    header nav ul {
+        gap: 15px;
+    }
+
+    .inicio {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    /* Dashboard */
+    #dashboard {
+        padding: 10px;
+    }
+    
+    #dashboard #dados .card-dado {
+        flex-basis: 100%; 
+        margin: 5px 0;
+        padding: 20px;
+    }
+    
+    /* Formulários (Login/Cadastro/Senha) */
+    #login, #cadastro, .novasenha, .perfil {
+        padding: 10px;
+    }
+    
+    #login .form-login, .formcadastro, .novasenha form, .perfil form {
+        padding: 30px 20px;
+        width: 100%;
+    }
+    
+    /* Tabela mobile (Ações em coluna) */
+    .tabela-container .acoes {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+    
+    .tabela-container .btn-acao {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+    
+    /* Perfil Mobile */
+    .perfil form .botoes {
+        justify-content: space-around; 
+    }
+}

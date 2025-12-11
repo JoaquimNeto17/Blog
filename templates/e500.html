@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<!-- Link para o CSS -->
+<link rel="stylesheet" href="../static/style.css">
+
+<div class="erro404">
+    <h1>Erro Interno do Servidor</h1>
+    <p>Ocorreu um problema inesperado no servidor.<br>
+       Nossa equipe já foi notificada (ou quase 😅). Tente novamente mais tarde.</p>
+
+    <a href="/templates/index.html">
+        <button>Voltar à Página Inicial</button>
+    </a>
+</div>
+
+{% endblock %}
