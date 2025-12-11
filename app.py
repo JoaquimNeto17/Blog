@@ -18,7 +18,7 @@ app.secret_key = secret_key
 app.config['UPLOAD_FOLDER'] = os.path.join(app.root_path, 'static/uploads')
 
 # Configurar pasta de upload
-app.config['UPLOAD_FOLDER'] = "static/uploads"
+app.config['UPLOAD_FOLDER'] = '/home/joaquim77/mysite/static/uploads'
 
 # ---------------------------
 # Página inicial
